@@ -14,13 +14,16 @@ import org.example.tp.enums.Genre;
 @Builder
 @Table(name="etudiants")
 public class Etudiant {
-    @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    Long id;
-    @Column(name="nom_etudiant", nullable=false)
-    String nom;
-    @Column(name="prenom_etudiant")
-    String prenom;
+    @Id @GeneratedValue(strategy = GenerationType.AUTO)
+    private int id;
+    @Column(nullable = false,name = "nom_Et")
+    private String nom;
+    @Column(name = "prenom_Et",nullable = false)
+    private String prenom;
     @Enumerated(EnumType.STRING)
-    Genre genre;
+    private Genre genre;
+
+    @ManyToOne
+    @JoinColumn(name = "id_centre",nullable = false)
+    private Centre centre;
 }
